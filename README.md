@@ -1,6 +1,6 @@
 # Purchase Approvals
 
-A small app for approving company purchases, built with Ruby on Rails and TypeScript. It is a sample project, not production software. I used Claude Code to help build it.
+A small app for approving company purchases, built with Ruby on Rails and TypeScript. It is a sample project, not production software.
 
 ![Requests waiting for a manager's decision](docs/approvals.png)
 
