@@ -34,7 +34,7 @@ input, textarea, select { width: 100%; padding: .6rem; border: 1px solid #aab4be
 ul.flash { padding-left: 2rem; }
 .flash-notice { background: #e2f3e6; color: #17512a; }
 .flash-alert { background: #fbe6e4; color: #7d1a12; }
-.summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; min-height: 5.2rem; }
+.summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; min-height: 4.4rem; }
 .tile { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: .65rem .75rem; }
 .tile span { display: block; font-size: .8rem; color: var(--muted); }
 .tile strong { font-size: 1.1rem; font-variant-numeric: tabular-nums; }
@@ -61,7 +61,7 @@ dd p { margin: 0 0 .5rem; }
 .timeline .muted { display: block; }
 .timeline p { margin: .2rem 0 0; }
 @media (max-width: 560px) {
-  .summary { grid-template-columns: repeat(2, 1fr); }
+  .summary { grid-template-columns: repeat(2, 1fr); min-height: 9.2rem; }
   dl { grid-template-columns: 1fr; gap: 0; }
   dd { margin-bottom: .6rem; }
 }
