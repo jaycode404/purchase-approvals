@@ -2,6 +2,8 @@
 
 A small Ruby on Rails app for approving company purchases. I built it to learn Rails by making something complete; it is a learning project, not production software. My day-to-day stack is TypeScript, React and Node.js. I used Claude Code to help build it.
 
+![Requests waiting for a manager's decision](docs/approvals.png)
+
 ## What it does
 
 - An employee submits a purchase: vendor, item, amount and reason.
