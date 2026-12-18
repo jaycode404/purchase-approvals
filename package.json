@@ -1,0 +1,10 @@
+{
+  "name": "purchase-approvals",
+  "private": true,
+  "scripts": {
+    "build": "tsc"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.0"
+  }
+}
