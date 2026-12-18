@@ -1,0 +1,13 @@
+<section id="spend-summary" class="summary" data-url="<%= api_purchase_requests_path %>" aria-label="Spend summary" aria-live="polite"></section>
+
+<% if @waiting_on_me.any? %>
+  <h2>Waiting for your decision</h2>
+  <%= render "list", requests: @waiting_on_me %>
+<% end %>
+
+<h2><%= current_user.requester? ? "Your requests" : "Other requests" %></h2>
+<% if @others.any? %>
+  <%= render "list", requests: @others %>
+<% else %>
+  <p class="empty">Nothing here yet.</p>
+<% end %>

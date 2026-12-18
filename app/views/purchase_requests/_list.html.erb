@@ -1,0 +1,16 @@
+<ul class="request-list">
+  <% requests.each do |request| %>
+    <li>
+      <%= link_to purchase_request_path(request), class: "request-row" do %>
+        <span class="request-main">
+          <strong><%= request.vendor %></strong>
+          <span class="muted"><%= request.description %> · <%= request.requester.name %></span>
+        </span>
+        <span class="request-side">
+          <span class="amount"><%= money(request.amount_cents) %></span>
+          <%= status_badge(request.status) %>
+        </span>
+      <% end %>
+    </li>
+  <% end %>
+</ul>

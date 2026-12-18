@@ -1,0 +1,46 @@
+<% content_for :title, @purchase_request.vendor %>
+<p><%= link_to "← All requests", root_path %></p>
+
+<article class="card">
+  <div class="card-head">
+    <h1><%= @purchase_request.vendor %></h1>
+    <%= status_badge(@purchase_request.status) %>
+  </div>
+  <p class="amount amount-large"><%= money(@purchase_request.amount_cents) %></p>
+  <dl>
+    <dt>Item</dt><dd><%= @purchase_request.description %></dd>
+    <dt>Requested by</dt><dd><%= @purchase_request.requester.name %></dd>
+    <dt>Why</dt><dd><%= simple_format(h(@purchase_request.justification)) %></dd>
+    <dt>Approval path</dt>
+    <dd><%= ApprovalPolicy.finance_required?(@purchase_request.amount_cents) ? "Manager, then finance" : "Manager only" %></dd>
+  </dl>
+</article>
+
+<% reason = ApprovalPolicy.blocking_reason(request: @purchase_request, user: current_user) %>
+<% if reason.nil? %>
+  <section class="card">
+    <h2>Your decision</h2>
+    <%= form_with url: purchase_request_decision_path(@purchase_request), class: "stack" do |form| %>
+      <div><%= form.label :comment %><%= form.text_area :comment, required: true, rows: 3 %></div>
+      <div class="actions">
+        <%= form.button "Approve", name: "decision", value: "approve", class: "button" %>
+        <%= form.button "Reject", name: "decision", value: "reject", class: "button button-danger" %>
+      </div>
+    <% end %>
+  </section>
+<% elsif @purchase_request.pending? %>
+  <p class="muted"><%= reason %></p>
+<% end %>
+
+<section class="card">
+  <h2>Audit history</h2>
+  <ol class="timeline">
+    <% @audit_events.each do |event| %>
+      <li>
+        <strong><%= event.actor.name %></strong> <%= event.action %> the request
+        <span class="muted"><%= timestamp(event.created_at) %></span>
+        <% if event.comment.present? %><p><%= event.comment %></p><% end %>
+      </li>
+    <% end %>
+  </ol>
+</section>

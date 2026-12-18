@@ -1,0 +1,17 @@
+<% content_for :title, "New request" %>
+<h1>New request</h1>
+<p class="muted">Up to <%= money(ApprovalPolicy::MANAGER_LIMIT_CENTS) %> a manager decides. Above that, a manager and then finance.</p>
+
+<%= form_with model: @purchase_request, class: "stack" do |form| %>
+  <% if @purchase_request.errors.any? %>
+    <ul class="flash flash-alert" role="alert">
+      <% @purchase_request.errors.full_messages.each do |message| %><li><%= message %></li><% end %>
+    </ul>
+  <% end %>
+
+  <div><%= form.label :vendor %><%= form.text_field :vendor, required: true, maxlength: 120 %></div>
+  <div><%= form.label :description, "What are you buying?" %><%= form.text_field :description, required: true, maxlength: 120 %></div>
+  <div><%= form.label :amount, "Amount (USD)" %><%= form.text_field :amount, required: true, inputmode: "decimal", placeholder: "1250.00" %></div>
+  <div><%= form.label :justification, "Why is it needed?" %><%= form.text_area :justification, required: true, rows: 4, maxlength: 1000 %></div>
+  <%= form.button "Submit request", class: "button" %>
+<% end %>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title><%= content_for(:title) || "Purchase Approvals" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <%= stylesheet_link_tag "application" %>
+    <%= javascript_include_tag "summary", type: "module" %>
+  </head>
+  <body>
+    <div class="demo-bar">
+      <%= form_with url: demo_session_path, class: "demo-form" do |form| %>
+        <%= form.label :user_id, "Demo mode, no login. Acting as" %>
+        <%= form.select :user_id,
+              options_for_select(User.order(:id).map { |user| ["#{user.name} (#{user.role})", user.id] }, current_user.id) %>
+        <%= form.button "Switch", class: "button button-small" %>
+      <% end %>
+    </div>
+
+    <header class="site-header">
+      <%= link_to "Purchase Approvals", root_path, class: "brand" %>
+      <%= link_to "New request", new_purchase_request_path, class: "button" %>
+    </header>
+
+    <main>
+      <% if notice %><p class="flash flash-notice" role="status"><%= notice %></p><% end %>
+      <% if alert %><p class="flash flash-alert" role="alert"><%= alert %></p><% end %>
+      <%= yield %>
+    </main>
+  </body>
+</html>
