@@ -1,6 +1,6 @@
 # Purchase Approvals
 
-A small Ruby on Rails app for approving company purchases. I built it to learn Rails by making something complete; it is a learning project, not production software. My day-to-day stack is TypeScript, React and Node.js. I used Claude Code to help build it.
+A small app for approving company purchases, built with Ruby on Rails and TypeScript. It is a sample project, not production software. I used Claude Code to help build it.
 
 ![Requests waiting for a manager's decision](docs/approvals.png)
 
