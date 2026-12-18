@@ -1,0 +1,18 @@
+ana:
+  name: Ana
+  role: requester
+ben:
+  name: Ben
+  role: requester
+maya:
+  name: Maya
+  role: manager
+omar:
+  name: Omar
+  role: manager
+lucy:
+  name: Lucy
+  role: finance
+paul:
+  name: Paul
+  role: finance
